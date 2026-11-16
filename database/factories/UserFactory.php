@@ -34,6 +34,14 @@ class UserFactory extends Factory
     }
 
     /**
+     * Адміністратор системи.
+     */
+    public function admin(): static
+    {
+        return $this->state(['role' => 'admin']);
+    }
+
+    /**
      * Indicate that the model's email address should be unverified.
      */
     public function unverified(): static
