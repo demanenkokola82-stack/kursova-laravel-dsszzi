@@ -69,7 +69,15 @@ php artisan serve
 php artisan test
 ```
 
-37 Feature-тестів (144 перевірки) у `tests/Feature`: публічні сторінки, автентифікація й авторизація, CRUD і валідація, механізм заявок, особистий кабінет, статистика. Тести використовують SQLite в пам'яті (`phpunit.xml`), тому окрема БД для них не потрібна.
+37 Feature-тестів (144 перевірки) у `tests/Feature`: публічні сторінки, автентифікація й авторизація, CRUD і валідація, механізм заявок, особистий кабінет, статистика. За замовчуванням тести використовують SQLite в пам'яті (`phpunit.xml`).
+
+Запуск тестів на MySQL (окрема база `spec_courses_test`, PowerShell):
+
+```powershell
+$env:DB_CONNECTION='mysql'; $env:DB_DATABASE='spec_courses_test'; php vendor/bin/phpunit --testdox
+```
+
+Перевірено на MySQL 9.7.1 (DBngin): 37/37 тестів успішні.
 
 ## Структура
 
