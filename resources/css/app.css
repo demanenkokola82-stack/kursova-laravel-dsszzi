@@ -4,6 +4,49 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Segoe UI', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    /* Палітра: глибокий синій (зв'язок) + оливковий (військова тематика) + золотий акцент */
+    --color-navy-50: #eef3fb;
+    --color-navy-100: #d6e1f3;
+    --color-navy-200: #aec3e6;
+    --color-navy-500: #2f5597;
+    --color-navy-600: #234379;
+    --color-navy-700: #1b345f;
+    --color-navy-800: #132646;
+    --color-navy-900: #0b1a33;
+    --color-navy-950: #070f20;
+
+    --color-olive-100: #eef0e3;
+    --color-olive-500: #6b7a3c;
+    --color-olive-700: #4a5528;
+
+    --color-gold-400: #f2c94c;
+    --color-gold-500: #e0b130;
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primary { @apply bg-navy-600 text-white hover:bg-navy-700 focus-visible:ring-navy-500; }
+    .btn-gold { @apply bg-gold-400 text-navy-900 hover:bg-gold-500 focus-visible:ring-gold-500; }
+    .btn-outline { @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus-visible:ring-navy-500; }
+    .btn-danger { @apply bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500; }
+    .btn-sm { @apply px-3 py-1.5 text-xs; }
+
+    .input {
+        @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-navy-500 focus:ring-2 focus:ring-navy-200 focus:outline-none;
+    }
+    .input-error { @apply border-red-500 focus:border-red-500 focus:ring-red-100; }
+    .label { @apply mb-1 block text-sm font-medium text-slate-700; }
+    .field-error { @apply mt-1 text-sm text-red-600; }
+
+    .card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
+
+    .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+
+    .table-base { @apply min-w-full divide-y divide-slate-200 text-sm; }
+    .table-base th { @apply bg-slate-50 px-4 py-3 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase; }
+    .table-base td { @apply px-4 py-3 align-middle text-slate-700; }
 }
