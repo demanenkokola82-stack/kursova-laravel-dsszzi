@@ -24,7 +24,7 @@
         @forelse ($items as $item)
             <tr>
                 <td class="text-slate-400">{{ $item->id }}</td>
-                <td class="max-w-xs"><a href="{{ route('admin.items.show', $item) }}" class="font-medium text-navy-700 hover:underline">{{ $item->title }}</a></td>
+                <td class="min-w-56"><a href="{{ route('admin.items.show', $item) }}" class="font-medium text-navy-700 hover:underline">{{ $item->title }}</a></td>
                 <td class="whitespace-nowrap">{{ $item->category->name }}</td>
                 <td class="whitespace-nowrap">{{ $item->starts_at->format('d.m.Y') }}</td>
                 <td class="whitespace-nowrap">
@@ -32,7 +32,7 @@
                 </td>
                 <td><x-status-badge :status="$item->status" :label="$item->statusLabel()" /></td>
                 <td>
-                    <div class="flex flex-wrap justify-end gap-1">
+                    <div class="flex justify-end gap-1 whitespace-nowrap">
                         @if ($item->status !== 'published')
                             <form method="POST" action="{{ route('admin.items.status', $item) }}">
                                 @csrf @method('PATCH')

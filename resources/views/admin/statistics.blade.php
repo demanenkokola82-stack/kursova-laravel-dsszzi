@@ -8,11 +8,11 @@
 
 <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
     @foreach ([
-        ['Усього курсів', $stats['items_total'], 'border-navy-500'],
-        ['Опубліковано', $stats['items_published'], 'border-emerald-500'],
-        ['Зареєстрованих користувачів', $stats['users_total'], 'border-olive-500'],
-        ['Активних заявок', $stats['applications_active'], 'border-gold-500'],
-        ['Скасованих заявок', $stats['applications_cancelled'], 'border-red-400'],
+        ['Усього курсів', $stats['items_total'], 'border-l-navy-500'],
+        ['Опубліковано', $stats['items_published'], 'border-l-emerald-500'],
+        ['Зареєстрованих користувачів', $stats['users_total'], 'border-l-olive-500'],
+        ['Активних заявок', $stats['applications_active'], 'border-l-gold-500'],
+        ['Скасованих заявок', $stats['applications_cancelled'], 'border-l-red-400'],
     ] as [$label, $value, $border])
         <div class="card border-l-4 p-5 {{ $border }}">
             <p class="text-sm text-slate-500">{{ $label }}</p>

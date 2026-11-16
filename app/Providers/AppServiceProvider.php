@@ -19,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Власний шаблон пагінації в стилі застосунку.
+        \Illuminate\Pagination\Paginator::defaultView('partials.pagination');
     }
 }

@@ -1,58 +1,87 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# СпецЗв'язок.Освіта
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+WEB-застосунок для запису військовослужбовців Державної служби спеціального зв'язку та захисту інформації України (ДССЗЗІ) на курси підвищення кваліфікації. Курсова робота з дисципліни «WEB-технології».
 
-## About Laravel
+**Технології:** PHP 8.3+, Laravel 13, Blade, Tailwind CSS 4 (Vite), JavaScript, MariaDB / MySQL, Eloquent ORM. Архітектура — MVC.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Можливості
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Роль | Функції |
+|---|---|
+| Гість | головна сторінка, каталог курсів, пошук, фільтри за категорією й датою, детальна сторінка, реєстрація, вхід |
+| Військовослужбовець (`user`) | подання / скасування заявки, повторне подання, особистий кабінет, вихід |
+| Адміністратор (`admin`) | CRUD курсів, завантаження зображень, публікація / архівування, заявки на курс, статистика |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Правила заявок: одна активна заявка на курс; кількість активних заявок не перевищує місткість (перевірка в транзакції з `SELECT … FOR UPDATE`); скасування звільняє місце; курс із заявками не видаляється, а архівується.
 
-## Learning Laravel
+## Встановлення
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Потрібні: PHP ≥ 8.3 (розширення `pdo_mysql`, `gd`, `fileinfo`), Composer, Node.js ≥ 20, MariaDB ≥ 10.6 або MySQL ≥ 8.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <repo> spec-courses && cd spec-courses
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Створіть базу даних і вкажіть параметри в `.env`:
 
-## Contributing
+```sql
+CREATE DATABASE spec_courses CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```dotenv
+DB_CONNECTION=mysql   # або mariadb
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=spec_courses
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Code of Conduct
+Міграції, демонстраційні дані, зображення та збірка ресурсів:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan migrate:fresh --seed
+php artisan storage:link
+npm run build
+php artisan serve
+```
 
-## Security Vulnerabilities
+Застосунок буде доступний за адресою http://localhost:8000.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Демонстраційні облікові записи
 
-## License
+Пароль для всіх: `password`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Роль | Email |
+|---|---|
+| Адміністратор | admin@spec.test |
+| Військовослужбовець | petrenko@spec.test, kovalenko@spec.test, shevchuk@spec.test, bondar@spec.test, melnyk@spec.test, tkachenko@spec.test |
+
+Сідер створює 4 категорії, 16 курсів (13 опубліковано, 2 чернетки, 1 архів), 17 активних і 3 скасовані заявки, курс «Аналіз шкідливого програмного забезпечення» має всі місця зайнятими.
+
+## Тестування
+
+```bash
+php artisan test
+```
+
+37 Feature-тестів (144 перевірки) у `tests/Feature`: публічні сторінки, автентифікація й авторизація, CRUD і валідація, механізм заявок, особистий кабінет, статистика. Тести використовують SQLite в пам'яті (`phpunit.xml`), тому окрема БД для них не потрібна.
+
+## Структура
+
+```
+app/Http/Controllers/        HomeController, ItemController, ApplicationController, CabinetController
+app/Http/Controllers/Admin/  DashboardController, ItemController (CRUD), ItemApplicationController, StatisticsController
+app/Http/Controllers/Auth/   LoginController, RegisterController
+app/Http/Middleware/         EnsureUserIsAdmin (аліас admin)
+app/Http/Requests/           StoreItemRequest, UpdateItemRequest
+app/Models/                  User, Category, Item, Application
+database/migrations|seeders|factories
+resources/views/             layouts, partials, components, items, auth, cabinet, admin, errors
+resources/js/app.js          мобільне меню, підтвердження дій, перегляд зображення, лічильники
+routes/web.php               усі маршрути
+```
