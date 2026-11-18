@@ -118,8 +118,12 @@ class Item extends Model
         return self::STATUSES[$this->status] ?? $this->status;
     }
 
+    /**
+     * URL зображення відносно поточної адреси сайту (працює і через Herd,
+     * і через php artisan serve на будь-якому порту).
+     */
     public function imageUrl(): ?string
     {
-        return $this->image_path ? Storage::disk('public')->url($this->image_path) : null;
+        return $this->image_path ? asset('storage/'.$this->image_path) : null;
     }
 }
