@@ -64,7 +64,7 @@
                class="input file:mr-3 file:rounded-md file:border-0 file:bg-navy-50 file:px-3 file:py-1 file:text-navy-700 @error('image') input-error @enderror">
         <p data-image-hint class="mt-1 text-xs text-slate-500">{{ $item->image_path ? 'Нове зображення замінить поточне.' : '' }}</p>
         @error('image') <p class="field-error">{{ $message }}</p> @enderror
-        <img data-image-preview src="{{ $item->imageUrl() }}" alt="Попередній перегляд"
+        <img data-image-preview @if ($item->image_path) src="{{ $item->imageUrl() }}" @endif alt="Попередній перегляд"
              class="mt-2 aspect-video w-full max-w-xs rounded-lg object-cover {{ $item->image_path ? '' : 'hidden' }}">
     </div>
 
